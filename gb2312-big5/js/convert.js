@@ -86,10 +86,12 @@ function Simplized(cc) {
   let str = '';
   const ss = JTPYStr();
   const tt = FTPYStr();
+  // Most text has none of the phrases, so find out once instead of at every character.
+  const phrases = TRADITIONAL_TO_SIMPLIFIED_PHRASES.filter((forms) =>
+    forms.some((form) => cc.includes(form))
+  );
   for (let i = 0; i < cc.length; i += 1) {
-    const phrase = TRADITIONAL_TO_SIMPLIFIED_PHRASES.find((forms) =>
-      forms.some((form) => cc.startsWith(form, i))
-    );
+    const phrase = phrases.find((forms) => forms.some((form) => cc.startsWith(form, i)));
     if (phrase) {
       str += phrase[1];
       i += phrase[0].length - 1;
