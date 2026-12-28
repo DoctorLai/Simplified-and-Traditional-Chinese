@@ -36,8 +36,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
-- The popup uses jQuery UI 1.14.2, with only the tabs widget, instead of 1.12.1, which
-  has published XSS vulnerabilities. Nothing in the extension could trigger them.
+- The popup uses jQuery 3.8.0 instead of 3.4.1, and jQuery UI 1.14.2, with only the tabs
+  widget, instead of 1.12.1. The old versions have published XSS vulnerabilities, but
+  nothing in the extension could trigger them.
 - The extension no longer includes Bootstrap's JavaScript, which the popup did not use.
 
 ## [1.2.0] - 2026-07-08
