@@ -7,12 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-28
+
 ### Added
 
 - A [tutorial site](https://doctorlai.github.io/Simplified-and-Traditional-Chinese/)
   in English, Simplified Chinese, and Traditional Chinese, which CI deploys to
   GitHub Pages. It uses Google Analytics and Google AdSense, and the privacy policy
   now covers both. The extension itself still uses neither.
+
+### Changed
+
+- Development needs Node.js 20.19+ (20.x), 22.13+ (22.x), or 24+, instead of 18+.
 
 ### Fixed
 
@@ -86,7 +92,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Domain whitelist and blacklist (substring or regular expression).
   - Settings synced via `chrome.storage.sync`.
 
-[unreleased]: https://github.com/DoctorLai/Simplified-and-Traditional-Chinese/compare/v1.2...HEAD
+[unreleased]: https://github.com/DoctorLai/Simplified-and-Traditional-Chinese/compare/v1.3...HEAD
+[1.3.0]: https://github.com/DoctorLai/Simplified-and-Traditional-Chinese/compare/v1.2...v1.3
 [1.2.0]: https://github.com/DoctorLai/Simplified-and-Traditional-Chinese/compare/v1.1...v1.2
 [1.1.0]: https://github.com/DoctorLai/Simplified-and-Traditional-Chinese/releases/tag/v1.1
 [1.0.0]: https://github.com/DoctorLai/Simplified-and-Traditional-Chinese/releases/tag/v1.0
