@@ -23,6 +23,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   search, email, and password boxes), text in rich-text editors, scripts, or styles.
 - A form with a field named `title` no longer stops the rest of the page from being
   converted.
+- Simplified mode keeps 著 in words such as 显著 and 专著 on pages that are already
+  simplified, and no longer changes it two seconds after a page opens.
+- Cantonese mode no longer changes 呢 to 啵 two seconds after a page opens, and
+  Mandarin mode no longer lengthens 咳嗽.
 - Pinyin has one tone mark per syllable, on the right vowel: 好 is Hǎo, not Hǎǒ, and
   国 is Guó, not Gǘó. Characters with a neutral tone, such as 们 and 吗, no longer
   contain "undefined".

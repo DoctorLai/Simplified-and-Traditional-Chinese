@@ -87,8 +87,8 @@ function Simplized(cc) {
   const ss = JTPYStr();
   const tt = FTPYStr();
   for (let i = 0; i < cc.length; i += 1) {
-    const phrase = TRADITIONAL_TO_SIMPLIFIED_PHRASES.find(([traditional]) =>
-      cc.startsWith(traditional, i)
+    const phrase = TRADITIONAL_TO_SIMPLIFIED_PHRASES.find((forms) =>
+      forms.some((form) => cc.startsWith(form, i))
     );
     if (phrase) {
       str += phrase[1];

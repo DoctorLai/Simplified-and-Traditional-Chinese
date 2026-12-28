@@ -247,7 +247,6 @@ const C2M = {
     "肚屙": "拉肚子", 
     "滞": "消化不良", 
     "身庆": "身体发热", 
-    "咳": "咳嗽", 
     "焗亲": "中暑", 
     "晕酡酡": "晕乎乎", 
     "兴合合": "很热", 
@@ -451,13 +450,16 @@ const _M2C1 = {
     "他": "佢",
     "她": "佢",
     "它": "佢",
-    "什么": "咩"
+    "什么": "咩",
+    "咳嗽": "咳"
 };
 
 const M2C = {
     ..._M2C1, 
     ...swap(C2M)
 };
+// 呢 is also what 这 becomes, and a page is converted more than once.
+delete M2C["呢"];
 
 const M2C_keys = Object.keys(M2C);
 const C2M_keys = Object.keys(C2M);

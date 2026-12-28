@@ -10,6 +10,7 @@ const {
   FTPYStr,
   JTPYStr
 } = require('../gb2312-big5/js/convert.js');
+const { C2M_keys, M2C_keys } = require('../gb2312-big5/js/dialect.js');
 
 describe('testChinese', () => {
   it('detects CJK characters', () => {
@@ -38,6 +39,10 @@ describe('Traditionalized / Simplized', () => {
     expect(Simplized('著稱的著書與著作權')).toBe('著称的著书与著作权');
     expect(Simplized('顯著成果與世界名著')).toBe('显著成果与世界名著');
     expect(Simplized('專著、編著、譯著和合著')).toBe('专著、编著、译著和合著');
+  });
+
+  it('keeps 著 in the same phrases when the text is already simplified', () => {
+    expect(Simplized('显著的专著')).toBe('显著的专著');
   });
 
   it('still converts standalone 著 to 着', () => {
@@ -77,6 +82,7 @@ describe('Pinyin', () => {
     expect(Pinyin('你好吗')).toBe('Nǐ Hǎo Ma');
     expect(Pinyin('水果有六块')).toBe('Shuǐ Guǒ Yǒu Liù Kuài');
     expect(Pinyin('爱绿女儿')).toBe('Ài Lǜ Nǚ Ér');
+    expect(Pinyin('不同的消息')).toBe('Bù Tóng De Xiāo Xī');
   });
 
   it('uses the usual reading of simplified and traditional characters', () => {
@@ -127,6 +133,18 @@ describe('translateText', () => {
 
   it('applies the Mandarin -> Cantonese dialect mapping', () => {
     expect(translateText('他', 0, 2)).toBe('佢');
+  });
+
+  it('leaves dialect words alone when a page is converted again', () => {
+    for (const [dialect, words] of [
+      [1, C2M_keys],
+      [2, M2C_keys]
+    ]) {
+      for (const word of words) {
+        const converted = translateText(word, 0, dialect);
+        expect(translateText(converted, 0, dialect)).toBe(converted);
+      }
+    }
   });
 
   it('ignores an unknown dialect value', () => {
