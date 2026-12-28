@@ -55,13 +55,8 @@
     "prettier": "^3.10.2"
   },
   "overrides": {
-    "archiver": {
-      "minimatch": "^11.0.28"
-    },
-    "jest": {
-      "glob": "^15.0.17",
-      "minimatch": "^11.0.28"
-    }
+    "glob": "^15.0.17",
+    "minimatch": "^11.0.28"
   },
   "jest": {
     "testEnvironment": "node",
