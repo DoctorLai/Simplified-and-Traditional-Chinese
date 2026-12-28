@@ -37,6 +37,7 @@ module.exports = [
         tone_e: 'readonly',
         tone_i: 'readonly',
         tone_u: 'readonly',
+        tone_v: 'readonly',
         C2M: 'readonly',
         M2C: 'readonly',
         C2M_keys: 'readonly',

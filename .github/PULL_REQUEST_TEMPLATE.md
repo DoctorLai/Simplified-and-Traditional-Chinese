@@ -28,7 +28,7 @@ do not apply. See CONTRIBUTING.md for details.
 
 ## Checklist
 
-- [ ] `npm run check` passes locally (lint + format + coverage).
+- [ ] `npm run check` passes locally (lint + format + coverage + build).
 - [ ] `npm run build` produces a valid package.
 - [ ] New behaviour is covered by tests where practical.
 - [ ] Documentation (README / CONTRIBUTING) updated if needed.

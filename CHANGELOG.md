@@ -7,6 +7,33 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- A [tutorial site](https://doctorlai.github.io/Simplified-and-Traditional-Chinese/)
+  in English, Simplified Chinese, and Traditional Chinese, which CI deploys to
+  GitHub Pages. It uses Google Analytics and Google AdSense, and the privacy policy
+  now covers both. The extension itself still uses neither.
+
+### Fixed
+
+- Pages are left alone after you choose Turn Off, or before you choose anything. The
+  extension still rewrote their text, which moved the cursor in text editors and
+  removed styles that pages add with scripts.
+- Converting a page no longer changes form data (radio buttons, checkboxes, and
+  search, email, and password boxes), text in rich-text editors, scripts, or styles.
+- A form with a field named `title` no longer stops the rest of the page from being
+  converted.
+- Simplified mode keeps 著 in words such as 显著 and 专著 on pages that are already
+  simplified, and no longer changes it two seconds after a page opens.
+- Cantonese mode no longer changes 呢 to 啵 two seconds after a page opens, and
+  Mandarin mode no longer lengthens 咳嗽.
+- Pinyin has one tone mark per syllable, on the right vowel: 好 is Hǎo, not Hǎǒ, and
+  国 is Guó, not Gǘó. Characters with a neutral tone, such as 们 and 吗, no longer
+  contain "undefined".
+- Pinyin uses the usual reading of characters that have several, such as 有 and 漢.
+- Converting a page to Pinyin no longer removes the spaces around links and bold text.
+- The spelling of "Dialect Conversion" in the popup.
+
 ## [1.2.0] - 2026-07-08
 
 ### Added
@@ -30,7 +57,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Continuous integration runs on release branches and refreshes the language
   badge automatically.
 
-## [1.1.0] - 2025
+## [1.1.0] - 2026-06-30
 
 ### Added
 
@@ -52,7 +79,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Domain whitelist and blacklist (substring or regular expression).
   - Settings synced via `chrome.storage.sync`.
 
-[unreleased]: https://github.com/DoctorLai/Simplified-and-Traditional-Chinese/compare/v1.2.0...HEAD
-[1.2.0]: https://github.com/DoctorLai/Simplified-and-Traditional-Chinese/compare/v1.1...v1.2.0
+[unreleased]: https://github.com/DoctorLai/Simplified-and-Traditional-Chinese/compare/v1.2...HEAD
+[1.2.0]: https://github.com/DoctorLai/Simplified-and-Traditional-Chinese/compare/v1.1...v1.2
 [1.1.0]: https://github.com/DoctorLai/Simplified-and-Traditional-Chinese/releases/tag/v1.1
 [1.0.0]: https://github.com/DoctorLai/Simplified-and-Traditional-Chinese/releases/tag/v1.0

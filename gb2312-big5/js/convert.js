@@ -10,22 +10,29 @@ function testChinese(cc, i) {
   return cc.charCodeAt(i) > 10000;
 }
 
+// A tone mark goes on the a or e, on the o of "ou", or else on the last vowel.
+const MARKED_VOWEL = /[ae]|o(?=u)|[iouv](?![a-z]*[aeiouv])/;
+
+// Formats a reading from the pinyin table, which writes ü as v: "hao3" becomes "Hǎo".
+function formatReading(reading) {
+  const marks = { a: tone_a, e: tone_e, i: tone_i, o: tone_o, u: tone_u, v: tone_v };
+  const tone = reading.slice(-1);
+  const syllable = reading
+    .slice(0, -1)
+    .replace(MARKED_VOWEL, (vowel) => marks[vowel][tone - 1] || vowel)
+    .replace('v', 'ü');
+  return syllable[0].toUpperCase() + syllable.slice(1);
+}
+
 function Pinyin(cc) {
   let str = '';
+  // The table lists the usual reading first for simplified characters, but not for traditional ones.
+  const simplified = Simplized(cc);
   for (let i = 0; i < cc.length; ++i) {
     if (testChinese(cc, i)) {
-      if (cc[i] in pinyin_data) {
-        let ts = pinyin_data[cc[i]];
-        const tone = ts[ts.length - 1];
-        ts = ts.split(',')[0].slice(0, -1);
-        str += ts[0].toUpperCase();
-        let ps = ts.substring(1);
-        ps = ps.replace('a', tone_a[tone - 1]);
-        ps = ps.replace('e', tone_e[tone - 1]);
-        ps = ps.replace('i', tone_i[tone - 1]);
-        ps = ps.replace('o', tone_o[tone - 1]);
-        ps = ps.replace('u', tone_u[tone - 1]);
-        str += ps;
+      const readings = pinyin_data[simplified[i]] || pinyin_data[cc[i]];
+      if (readings) {
+        str += formatReading(readings.split(',')[0]);
         str += ' ';
       } else {
         str += cc[i];
@@ -34,7 +41,8 @@ function Pinyin(cc) {
       str += cc[i];
     }
   }
-  return str.trim();
+  // Drop the space after the last syllable, but keep the page's own spaces.
+  return cc.endsWith(' ') ? str : str.replace(/ $/, '');
 }
 
 function Traditionalized(cc) {
@@ -79,8 +87,8 @@ function Simplized(cc) {
   const ss = JTPYStr();
   const tt = FTPYStr();
   for (let i = 0; i < cc.length; i += 1) {
-    const phrase = TRADITIONAL_TO_SIMPLIFIED_PHRASES.find(([traditional]) =>
-      cc.startsWith(traditional, i)
+    const phrase = TRADITIONAL_TO_SIMPLIFIED_PHRASES.find((forms) =>
+      forms.some((form) => cc.startsWith(form, i))
     );
     if (phrase) {
       str += phrase[1];
@@ -130,7 +138,8 @@ function translateText(txt, targetEncoding, dialect) {
 }
 
 function translateBody(fobj, targetEncoding, dialect) {
-  if (targetEncoding === 0 && dialect === 0) {
+  // Both are undefined until the user chooses something.
+  if (!targetEncoding && !dialect) {
     return;
   }
   let objs;
@@ -142,16 +151,25 @@ function translateBody(fobj, targetEncoding, dialect) {
   const objlen = objs.length;
   for (let i = 0; i < objlen; i += 1) {
     let obj = objs.item(i);
-    if ('||BR|HR|TEXTAREA|'.indexOf('|' + obj.tagName + '|') > 0) {
+    if (
+      obj.isContentEditable ||
+      '||BR|HR|TEXTAREA|SCRIPT|STYLE|'.indexOf('|' + obj.tagName + '|') > 0
+    ) {
       continue;
     }
-    if (obj.title != '' && obj.title != null) {
+    // If a form has a field named title or alt, these are elements instead of strings.
+    if (obj.title !== '' && typeof obj.title === 'string') {
       obj.title = translateText(obj.title, targetEncoding, dialect);
     }
-    if (obj.alt != '' && obj.alt != null) {
+    if (obj.alt !== '' && typeof obj.alt === 'string') {
       obj.alt = translateText(obj.alt, targetEncoding, dialect);
     }
-    if (obj.tagName == 'INPUT' && obj.value != '' && obj.type != 'text' && obj.type != 'hidden') {
+    // Only button labels are visible text. Other values are form data.
+    if (
+      obj.tagName == 'INPUT' &&
+      obj.value != '' &&
+      ['button', 'submit', 'reset'].includes(obj.type)
+    ) {
       obj.value = translateText(obj.value, targetEncoding, dialect);
     }
     if (obj.nodeType == 3) {
