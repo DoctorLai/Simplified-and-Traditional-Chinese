@@ -39,6 +39,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Pinyin uses the usual reading of characters that have several, such as 有 and 漢.
 - Converting a page to Pinyin no longer removes the spaces around links and bold text.
 - The spelling of "Dialect Conversion" in the popup.
+- The extension's icon on Chrome's extensions page is the real one instead of a red
+  square. The old files were also invalid, and the Chrome Web Store no longer accepts them.
 
 ### Security
 

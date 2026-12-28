@@ -71,3 +71,18 @@ describe('extension i18n metadata', () => {
     }
   });
 });
+
+describe('extension icons', () => {
+  const { icons } = JSON.parse(fs.readFileSync(MANIFEST_PATH, 'utf8'));
+
+  // The Chrome Web Store rejects a package if an optional chunk in an icon is malformed.
+  it.each(Object.entries(icons))('has a %s px icon with no optional chunks', (size, file) => {
+    const png = fs.readFileSync(path.join(path.dirname(MANIFEST_PATH), file));
+    const chunks = new Set();
+    for (let i = 8; i < png.length; i += 12 + png.readUInt32BE(i)) {
+      chunks.add(png.toString('latin1', i + 4, i + 8));
+    }
+    expect([...chunks]).toEqual(['IHDR', 'IDAT', 'IEND']);
+    expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([Number(size), Number(size)]);
+  });
+});
