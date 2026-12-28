@@ -1,8 +1,8 @@
 # Simplified / Traditional Chinese Converter （简体 / 繁体 / 拼音 / 广东话）
 
-> Automatically convert any web page between **Simplified Chinese**, **Traditional
-> Chinese**, **Pinyin**, and **Cantonese** — a lightweight, privacy‑friendly
-> Manifest V3 Chrome extension.
+> Convert Chinese text on web pages to **Simplified Chinese**, **Traditional
+> Chinese**, or **Pinyin**. This lightweight, privacy‑friendly Manifest V3 Chrome
+> extension can also swap **Mandarin** and **Cantonese** words.
 
 <!-- Badges -->
 
@@ -40,13 +40,13 @@
 [![Users](https://img.shields.io/chrome-web-store/users/olpihmabpjpllgmahlgiakkgaccigpfo?label=users)](https://chromewebstore.google.com/detail/olpihmabpjpllgmahlgiakkgaccigpfo)
 [![Rating](https://img.shields.io/chrome-web-store/rating/olpihmabpjpllgmahlgiakkgaccigpfo?label=rating)](https://chromewebstore.google.com/detail/olpihmabpjpllgmahlgiakkgaccigpfo)
 
-[Tutorial](https://doctorlai.github.io/Simplified-and-Traditional-Chinese/) · [Ask DeepWiki](https://deepwiki.com/DoctorLai/Simplified-and-Traditional-Chinese)
+[Tutorial](https://doctorlai.github.io/Simplified-and-Traditional-Chinese/) · [Online Chinese converter](https://justyy.com/tools/chinese-converter/) · [Ask DeepWiki](https://deepwiki.com/DoctorLai/Simplified-and-Traditional-Chinese)
 
 <img width="780" height="706" alt="Popup with the conversion list, the Apply &amp; Reload Page button, the white list, the black list, and the Dialect Conversion list" src="docs/popup.png" />
 
 ## Features
 
-- 🔁 **Simplified ⇄ Traditional** — convert any page between Simplified Chinese
+- 🔁 **Simplified ⇄ Traditional** — convert page text between Simplified Chinese
   (ZH‑CN / GB2312) and Traditional Chinese (ZH‑TW / BIG5) with one click.
 - 🅿️ **Pinyin** — replace Chinese characters with tone‑marked Hanyu Pinyin.
 - 🗣️ **Cantonese ⇄ Mandarin** — experimental dialect conversion (alpha).
@@ -59,8 +59,8 @@
   requests only the `storage` permission.
 - ⚡ **Manifest V3** — built on the modern, service‑worker based extension
   platform.
-- 🌍 **Localized metadata** — Chrome Web Store metadata now covers 25 major
-  language targets, including English, Chinese, Spanish, Arabic, Portuguese,
+- 🌍 **Localized metadata** — the extension name and description are available
+  in 27 Chrome locales, including English, Chinese, Spanish, Arabic, Portuguese,
   Indonesian, French, Japanese, Russian, German, Korean, Hindi, Turkish,
   Italian, Dutch, Polish, Vietnamese, Persian, Thai, Bengali, Marathi, Telugu,
   Tamil and Filipino.
@@ -94,6 +94,9 @@ Install the published extension here:
 5. (Optional) Add **blacklist** domain patterns to skip specific sites.
    Blacklist rules override whitelist rules.
 6. Click **Apply & Reload Page** for the changes to take effect.
+
+To restore the original text, set both the conversion mode and the dialect to
+**Turn Off**, then click **Apply & Reload Page**.
 
 ## Development
 
