@@ -10,22 +10,29 @@ function testChinese(cc, i) {
   return cc.charCodeAt(i) > 10000;
 }
 
+// A tone mark goes on the a or e, on the o of "ou", or else on the last vowel.
+const MARKED_VOWEL = /[ae]|o(?=u)|[iouv](?![a-z]*[aeiouv])/;
+
+// Formats a reading from the pinyin table, which writes ü as v: "hao3" becomes "Hǎo".
+function formatReading(reading) {
+  const marks = { a: tone_a, e: tone_e, i: tone_i, o: tone_o, u: tone_u, v: tone_v };
+  const tone = reading.slice(-1);
+  const syllable = reading
+    .slice(0, -1)
+    .replace(MARKED_VOWEL, (vowel) => marks[vowel][tone - 1] || vowel)
+    .replace('v', 'ü');
+  return syllable[0].toUpperCase() + syllable.slice(1);
+}
+
 function Pinyin(cc) {
   let str = '';
+  // The table lists the usual reading first for simplified characters, but not for traditional ones.
+  const simplified = Simplized(cc);
   for (let i = 0; i < cc.length; ++i) {
     if (testChinese(cc, i)) {
-      if (cc[i] in pinyin_data) {
-        let ts = pinyin_data[cc[i]];
-        const tone = ts[ts.length - 1];
-        ts = ts.split(',')[0].slice(0, -1);
-        str += ts[0].toUpperCase();
-        let ps = ts.substring(1);
-        ps = ps.replace('a', tone_a[tone - 1]);
-        ps = ps.replace('e', tone_e[tone - 1]);
-        ps = ps.replace('i', tone_i[tone - 1]);
-        ps = ps.replace('o', tone_o[tone - 1]);
-        ps = ps.replace('u', tone_u[tone - 1]);
-        str += ps;
+      const readings = pinyin_data[simplified[i]] || pinyin_data[cc[i]];
+      if (readings) {
+        str += formatReading(readings.split(',')[0]);
         str += ' ';
       } else {
         str += cc[i];
@@ -34,7 +41,8 @@ function Pinyin(cc) {
       str += cc[i];
     }
   }
-  return str.trim();
+  // Drop the space after the last syllable, but keep the page's own spaces.
+  return cc.endsWith(' ') ? str : str.replace(/ $/, '');
 }
 
 function Traditionalized(cc) {

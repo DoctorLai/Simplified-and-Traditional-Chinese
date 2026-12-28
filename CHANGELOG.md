@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Pinyin has one tone mark per syllable, on the right vowel: 好 is Hǎo, not Hǎǒ, and
+  国 is Guó, not Gǘó. Characters with a neutral tone, such as 们 and 吗, no longer
+  contain "undefined".
+- Pinyin uses the usual reading of characters that have several, such as 有 and 漢.
+- Converting a page to Pinyin no longer removes the spaces around links and bold text.
+- The spelling of "Dialect Conversion" in the popup.
+
 ## [1.2.0] - 2026-07-08
 
 ### Added

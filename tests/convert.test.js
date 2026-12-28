@@ -73,6 +73,19 @@ describe('Pinyin', () => {
     expect(Pinyin('中文')).toBe('Zhōng Wén');
   });
 
+  it('puts one tone mark on a syllable, and none on a neutral tone', () => {
+    expect(Pinyin('你好吗')).toBe('Nǐ Hǎo Ma');
+    expect(Pinyin('水果有六块')).toBe('Shuǐ Guǒ Yǒu Liù Kuài');
+    expect(Pinyin('爱绿女儿')).toBe('Ài Lǜ Nǚ Ér');
+  });
+
+  it('uses the usual reading of simplified and traditional characters', () => {
+    expect(Pinyin('汉语的')).toBe('Hàn Yǔ De');
+    expect(Pinyin('漢語的')).toBe('Hàn Yǔ De');
+    // U+7D2C (紬) is in the table, but its simplified form is not.
+    expect(Pinyin('紬')).toBe('Chōu');
+  });
+
   it('keeps Latin text and punctuation adjacent to converted characters', () => {
     expect(Pinyin('Hi中!')).toBe('HiZhōng !');
   });

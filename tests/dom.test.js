@@ -32,6 +32,12 @@ describe('translateBody', () => {
     expect(document.body.textContent).toBe('最著名的人');
   });
 
+  it('keeps the spaces between elements when converting to pinyin', () => {
+    document.body.innerHTML = '<p>Some <b>bold</b> <i>text</i> 中文</p>';
+    translateBody(document.body, 3, 0);
+    expect(document.body.textContent).toBe('Some bold text Zhōng Wén');
+  });
+
   it('translates the alt attribute of elements', () => {
     document.body.innerHTML = '<img alt="简体">';
     translateBody(document.body, 2, 0);
