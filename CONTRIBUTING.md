@@ -90,8 +90,8 @@ After editing a content script, reload the extension and refresh the page.
 Open an issue on
 [GitHub](https://github.com/DoctorLai/Simplified-and-Traditional-Chinese/issues)
 with steps to reproduce, the URL where the problem occurs, and your Chrome
-version. Security-sensitive reports can be sent privately via the contact form on
-[justyy.com](https://justyy.com).
+version. For security-sensitive reports, follow the
+[Security Policy](SECURITY.md) instead.
 
 ## License
 
