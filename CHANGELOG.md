@@ -34,6 +34,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Converting a page to Pinyin no longer removes the spaces around links and bold text.
 - The spelling of "Dialect Conversion" in the popup.
 
+### Security
+
+- The popup uses jQuery UI 1.14.2, with only the tabs widget, instead of 1.12.1, which
+  has published XSS vulnerabilities. Nothing in the extension could trigger them.
+- The extension no longer includes Bootstrap's JavaScript, which the popup did not use.
+
 ## [1.2.0] - 2026-07-08
 
 ### Added
