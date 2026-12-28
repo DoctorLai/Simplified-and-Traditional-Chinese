@@ -41,7 +41,7 @@
   },
   "homepage": "https://github.com/DoctorLai/Simplified-and-Traditional-Chinese#readme",
   "engines": {
-    "node": ">=18"
+    "node": "^20.19.0 || ^22.13.0 || >=24"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

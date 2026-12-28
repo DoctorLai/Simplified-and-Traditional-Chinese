@@ -28,7 +28,7 @@ tests/                  # Jest unit tests
 
 ## Prerequisites
 
-- [Node.js](https://nodejs.org/) >= 18
+- [Node.js](https://nodejs.org/) 20.19+ (20.x), 22.13+ (22.x), or 24+
 - npm (ships with Node.js)
 
 ## Getting started

@@ -94,7 +94,7 @@ Install the published extension here:
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org/) >= 18 and npm.
+- [Node.js](https://nodejs.org/) 20.19+ (20.x), 22.13+ (22.x), or 24+ and npm.
 
 ### Setup
 
