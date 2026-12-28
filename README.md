@@ -9,13 +9,15 @@
 <!-- Build & quality -->
 
 [![CI](https://github.com/DoctorLai/Simplified-and-Traditional-Chinese/actions/workflows/ci.yml/badge.svg)](https://github.com/DoctorLai/Simplified-and-Traditional-Chinese/actions/workflows/ci.yml)
-[![Node.js](https://img.shields.io/badge/dynamic/json?url=https://raw.githubusercontent.com/DoctorLai/Simplified-and-Traditional-Chinese/master/package.json&query=$.engines.node&label=node&logo=node.js&logoColor=white&color=339933)](https://nodejs.org/)
-[![Manifest](https://img.shields.io/badge/dynamic/json?url=https://raw.githubusercontent.com/DoctorLai/Simplified-and-Traditional-Chinese/master/gb2312-big5/manifest.json&query=$.manifest_version&label=manifest&prefix=v&logo=googlechrome&logoColor=white&color=4285F4)](https://developer.chrome.com/docs/extensions/develop/migrate/what-is-mv3)
+[![Node.js](https://img.shields.io/badge/dynamic/json?url=https://raw.githubusercontent.com/DoctorLai/Simplified-and-Traditional-Chinese/main/package.json&query=$.engines.node&label=node&logo=node.js&logoColor=white&color=339933)](https://nodejs.org/)
+[![Manifest](https://img.shields.io/badge/dynamic/json?url=https://raw.githubusercontent.com/DoctorLai/Simplified-and-Traditional-Chinese/main/gb2312-big5/manifest.json&query=$.manifest_version&label=manifest&prefix=v&logo=googlechrome&logoColor=white&color=4285F4)](https://developer.chrome.com/docs/extensions/develop/migrate/what-is-mv3)
 [![Code style: Prettier](https://img.shields.io/badge/code_style-prettier-ff69b4?logo=prettier&logoColor=white)](https://prettier.io/)
 [![License: MIT](https://img.shields.io/github/license/DoctorLai/Simplified-and-Traditional-Chinese)](LICENSE)
 [![Privacy Policy](https://img.shields.io/badge/privacy-policy-0f766e)](PRIVACY.md)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/DoctorLai/Simplified-and-Traditional-Chinese)
+
+<details>
+<summary>Repository activity and languages</summary>
 
 <!-- Repository stats -->
 
@@ -30,13 +32,15 @@
 [![Top language](https://img.shields.io/github/languages/top/DoctorLai/Simplified-and-Traditional-Chinese?logo=javascript&logoColor=black)](https://github.com/DoctorLai/Simplified-and-Traditional-Chinese)
 [![JavaScript](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/DoctorLai/Simplified-and-Traditional-Chinese/badges/javascript.json)](https://github.com/DoctorLai/Simplified-and-Traditional-Chinese/search?l=javascript)
 
+</details>
+
 <!-- Chrome Web Store -->
 
 [![Chrome Web Store](https://img.shields.io/chrome-web-store/v/olpihmabpjpllgmahlgiakkgaccigpfo?label=chrome%20web%20store&logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/olpihmabpjpllgmahlgiakkgaccigpfo)
 [![Users](https://img.shields.io/chrome-web-store/users/olpihmabpjpllgmahlgiakkgaccigpfo?label=users)](https://chromewebstore.google.com/detail/olpihmabpjpllgmahlgiakkgaccigpfo)
 [![Rating](https://img.shields.io/chrome-web-store/rating/olpihmabpjpllgmahlgiakkgaccigpfo?label=rating)](https://chromewebstore.google.com/detail/olpihmabpjpllgmahlgiakkgaccigpfo)
 
-[Tutorial](https://doctorlai.github.io/Simplified-and-Traditional-Chinese/)
+[Tutorial](https://doctorlai.github.io/Simplified-and-Traditional-Chinese/) · [Ask DeepWiki](https://deepwiki.com/DoctorLai/Simplified-and-Traditional-Chinese)
 
 <img width="780" height="706" alt="Popup with the conversion list, the Apply &amp; Reload Page button, the white list, the black list, and the Dialect Conversion list" src="docs/popup.png" />
 
@@ -44,7 +48,7 @@
 
 - 🔁 **Simplified ⇄ Traditional** — convert any page between Simplified Chinese
   (ZH‑CN / GB2312) and Traditional Chinese (ZH‑TW / BIG5) with one click.
-- 🅿️ **Pinyin** — annotate Chinese characters with tone‑marked Hanyu Pinyin.
+- 🅿️ **Pinyin** — replace Chinese characters with tone‑marked Hanyu Pinyin.
 - 🗣️ **Cantonese ⇄ Mandarin** — experimental dialect conversion (alpha).
 - ✅ / 🚫 **Domain whitelist & blacklist** — enable only selected domains, or
   disable specific domains, using plain substrings or regular expressions (one
@@ -164,7 +168,7 @@ gb2312-big5/            # The unpacked extension (this is what gets zipped & pub
     main.js             # Popup logic
     dialect.js          # Cantonese <-> Mandarin tables
     pinyin.js           # Pinyin lookup table (generated data)
-  _locales/             # i18n messages (25 locales)
+  _locales/             # i18n messages (27 locales)
 docs/                   # Tutorial site and its AdSense settings
 scripts/build.js        # Packages the extension into dist/*.zip
 scripts/build-site.js   # Builds the tutorial site into dist/site/

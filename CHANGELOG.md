@@ -46,7 +46,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Continuous integration runs on release branches and refreshes the language
   badge automatically.
 
-## [1.1.0] - 2025
+## [1.1.0] - 2026-06-30
 
 ### Added
 
@@ -68,7 +68,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Domain whitelist and blacklist (substring or regular expression).
   - Settings synced via `chrome.storage.sync`.
 
-[unreleased]: https://github.com/DoctorLai/Simplified-and-Traditional-Chinese/compare/v1.2.0...HEAD
-[1.2.0]: https://github.com/DoctorLai/Simplified-and-Traditional-Chinese/compare/v1.1...v1.2.0
+[unreleased]: https://github.com/DoctorLai/Simplified-and-Traditional-Chinese/compare/v1.2...HEAD
+[1.2.0]: https://github.com/DoctorLai/Simplified-and-Traditional-Chinese/compare/v1.1...v1.2
 [1.1.0]: https://github.com/DoctorLai/Simplified-and-Traditional-Chinese/releases/tag/v1.1
 [1.0.0]: https://github.com/DoctorLai/Simplified-and-Traditional-Chinese/releases/tag/v1.0
