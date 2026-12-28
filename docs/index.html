@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Simplified/Traditional Chinese Converter tutorial | 简繁转换教程</title>
+    <meta
+      name="description"
+      content="Convert Chinese web pages in Chrome to Simplified Chinese, Traditional Chinese or Pinyin. How to install and use the extension. 网页简体、繁体中文和拼音转换教程。"
+    />
+    <meta
+      name="keywords"
+      content="Simplified Chinese, Traditional Chinese, Chinese converter, Simplified to Traditional Chinese, Traditional to Simplified Chinese, Pinyin, Cantonese, Chrome extension, 简体繁体转换, 简繁转换, 拼音, 广东话, 繁體簡體轉換, 簡繁轉換, 粵語"
+    />
+    <link rel="canonical" href="https://doctorlai.github.io/Simplified-and-Traditional-Chinese/" />
+    <link rel="icon" href="icon.png" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="Simplified/Traditional Chinese Converter tutorial | 简繁转换教程"
+    />
+    <meta
+      property="og:description"
+      content="Convert Chinese web pages in Chrome to Simplified Chinese, Traditional Chinese or Pinyin. How to install and use the extension. 网页简体、繁体中文和拼音转换教程。"
+    />
+    <meta
+      property="og:url"
+      content="https://doctorlai.github.io/Simplified-and-Traditional-Chinese/"
+    />
+    <meta
+      property="og:image"
+      content="https://doctorlai.github.io/Simplified-and-Traditional-Chinese/popup.png"
+    />
+    <meta name="twitter:card" content="summary" />
+    <script async src="https://doctorlai.github.io/ga.js"></script>
+    <!-- ADSENSE -->
+    <style>
+      :root {
+        color-scheme: light dark;
+        --surface: #f6f8fa;
+        --border: #d0d7de;
+        --link: #0645ad;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --surface: #252932;
+          --border: #4b515d;
+          --link: #8ab4f8;
+        }
+      }
+
+      body {
+        font:
+          1rem / 1.65 system-ui,
+          sans-serif;
+        max-width: 48rem;
+        margin: 2rem auto;
+        padding: 0 1rem;
+      }
+
+      h1,
+      h2 {
+        line-height: 1.2;
+      }
+
+      a,
+      a:visited {
+        color: var(--link);
+      }
+
+      code {
+        overflow-wrap: break-word;
+      }
+
+      pre {
+        background: var(--surface);
+        border-radius: 0.35rem;
+        font-size: 0.875rem;
+        overflow-x: auto;
+        padding: 0.75rem 1rem;
+      }
+
+      img {
+        border: 1px solid var(--border);
+        border-radius: 0.35rem;
+        box-sizing: border-box;
+        height: auto;
+        max-width: 100%;
+      }
+
+      footer {
+        border-top: 1px solid var(--border);
+        margin-top: 2rem;
+        padding-top: 1rem;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Simplified/<wbr />Traditional Chinese Converter tutorial</h1>
+      <p>
+        Simplified/Traditional Chinese Converter is a Chrome extension that shows the Chinese text
+        on web pages in simplified characters, traditional characters, or Pinyin. It can also swap
+        some Cantonese and Mandarin words. It works inside your browser and doesn't send the pages
+        you read anywhere.
+      </p>
+      <p>
+        In this tutorial you install the extension, convert a page, and choose which sites to
+        convert.
+      </p>
+      <p>
+        <a href="https://chromewebstore.google.com/detail/olpihmabpjpllgmahlgiakkgaccigpfo"
+          >Chrome Web Store</a
+        >
+        ·
+        <a href="https://github.com/DoctorLai/Simplified-and-Traditional-Chinese">Source code</a> ·
+        <a href="#zh-cn" lang="zh-CN">简体中文</a> · <a href="#zh-tw" lang="zh-TW">繁體中文</a>
+      </p>
+    </header>
+    <main>
+      <h2>1. Install the extension</h2>
+      <p>
+        Open the extension in the
+        <a href="https://chromewebstore.google.com/detail/olpihmabpjpllgmahlgiakkgaccigpfo"
+          >Chrome Web Store</a
+        >
+        and click <b>Add to Chrome</b>. To keep its icon in the toolbar, click the puzzle-piece
+        icon, then the pin next to <b>Simplified/Traditional Chinese Converter</b>.
+      </p>
+      <p>To run it from the source code instead, download the code with Git:</p>
+      <pre
+        tabindex="0"
+      ><code>git clone https://github.com/DoctorLai/Simplified-and-Traditional-Chinese.git</code></pre>
+      <p>
+        Then open <code>chrome://extensions</code>, turn on <b>Developer mode</b>, click
+        <b>Load unpacked</b>, and select the <code>gb2312-big5</code> folder.
+      </p>
+
+      <h2>2. Convert a page</h2>
+      <p>
+        Open a page with Chinese text. You can use this one, which has some at the end. Click the
+        extension's icon and choose what you want to see from the first list:
+      </p>
+      <ul>
+        <li><b>Simplified Chinese</b>, such as <span lang="zh-CN">汉语</span>.</li>
+        <li><b>Traditional Chinese</b>, such as <span lang="zh-TW">漢語</span>.</li>
+        <li><b>Pinyin</b>, the pronunciation in Latin letters, such as Hàn Yǔ.</li>
+      </ul>
+      <p>Then click <b>Apply &amp; Reload Page</b>.</p>
+      <p>
+        <img
+          src="popup.png"
+          width="780"
+          height="706"
+          alt="The popup, with a list that is set to Traditional Chinese, the Apply &amp; Reload Page button, the white list, the black list, and the Dialect Conversion list"
+        />
+      </p>
+      <p>
+        The extension remembers your choice and converts every page you open from now on. To see the
+        original text again, choose <b>Turn Off</b> and click <b>Apply &amp; Reload Page</b>.
+      </p>
+
+      <h2>3. Choose which sites to convert</h2>
+      <p>
+        The extension converts every site unless you fill in these boxes. Write one address, or part
+        of one, on each line:
+      </p>
+      <ul>
+        <li><b>White list</b>: convert only these sites.</li>
+        <li>
+          <b>Black list</b>: never convert these sites, even if they are also on the white list.
+        </li>
+      </ul>
+      <p>
+        A line matches every address that contains it, so <code>example.com</code> also covers
+        <code>news.example.com</code>. You can use regular expressions too:
+        <code>\.edu$</code> matches sites whose name ends in <code>.edu</code>. When you finish,
+        click <b>Apply &amp; Reload Page</b>.
+      </p>
+
+      <h2>4. Swap Cantonese and Mandarin words</h2>
+      <p>
+        The last list, <b>Dialect Conversion</b>, is experimental. It replaces single words and
+        doesn't translate whole sentences. <b>Mandarin</b> turns <span lang="yue">唔知</span> (don't
+        know) into <span lang="zh-CN">不知</span>, and <b>Cantonese</b> turns
+        <span lang="zh-CN">他的</span> (his) into <span lang="yue">佢嘅</span>. You can use this
+        list alone or together with the first one.
+      </p>
+
+      <h2>If something goes wrong</h2>
+      <ul>
+        <li>
+          <b>Nothing changes.</b> Reload the page. If that doesn't help, check that the first list
+          isn't set to <b>Turn Off</b>, that the white list is empty or includes the site, and that
+          the black list doesn't include it. Chrome doesn't let extensions change its own pages,
+          such as <code>chrome://extensions</code>, or the Chrome Web Store.
+        </li>
+        <li>
+          <b>Some of the text stays the same.</b> The extension converts a page when it opens and
+          during the next five seconds. It doesn't convert text that appears later, for example when
+          you scroll. It also skips pictures, boxes you type in, and other pages that are embedded
+          in the page.
+        </li>
+        <li>
+          <b>A traditional character is wrong.</b> Some simplified characters stand for several
+          traditional ones, and the extension always picks the same one. For example,
+          <span lang="zh-CN">头发</span> (hair) becomes <span lang="zh-TW">頭發</span> instead of
+          <span lang="zh-TW">頭髮</span>.
+        </li>
+        <li>
+          <b>The Pinyin is wrong.</b> Some characters have several readings, and the extension
+          always shows the same one.
+        </li>
+      </ul>
+      <p>
+        To convert text without the extension, use the
+        <a href="https://justyy.com/tools/chinese-converter/">online Chinese converter</a>.
+      </p>
+
+      <section id="zh-cn" lang="zh-CN">
+        <h2>简体中文教程</h2>
+        <p>
+          “简体/繁体中文转换器”是一个 Chrome
+          扩展，可以把网页上的中文显示为简体字、繁体字或拼音，还可以互换部分粤语和普通话词语。转换在您的浏览器中完成，不会把网页内容发送到任何地方。
+        </p>
+        <ol>
+          <li>
+            <b>安装。</b>在
+            <a href="https://chromewebstore.google.com/detail/olpihmabpjpllgmahlgiakkgaccigpfo"
+              >Chrome 应用商店</a
+            >打开本扩展，点击<b>添加至 Chrome</b>。
+          </li>
+          <li>
+            <b>转换网页。</b
+            >打开有中文的网页，点击工具栏上的扩展图标，在第一个列表中选择<b>中文简体</b>、<b>中文繁體</b>或<b>拼音</b>，然后点击<b>刷新当前页面</b>。以后打开的网页也会自动转换。想看原文时，选择<b>关闭</b>，再点击<b>刷新当前页面</b>。
+          </li>
+          <li>
+            <b>选择网站。</b
+            >扩展默认转换所有网站。在<b>白名单</b>中填写网址或网址的一部分，每行一个，就只转换这些网站。<b>黑名单</b>中的网站不会转换，即使它们也在白名单中。两个名单都支持正则表达式。
+          </li>
+          <li>
+            <b>方言转换（测试阶段）。</b
+            >在最后一个列表中选择<b>普通话</b>，“唔知”会变成“不知”；选择<b>广东话</b>，“他的”会变成“佢嘅”。
+          </li>
+        </ol>
+        <p>
+          有些简体字对应多个繁体字，扩展只会选用其中一个，例如“头发”会变成“頭發”，而不是“頭髮”。网页打开五秒后才出现的文字，以及图片、输入框和内嵌网页中的文字，不会转换。
+        </p>
+        <p>
+          不想安装扩展，也可以使用<a href="https://justyy.com/tools/chinese-converter/"
+            >在线转换工具</a
+          >。
+        </p>
+      </section>
+
+      <section id="zh-tw" lang="zh-TW">
+        <h2>繁體中文教學</h2>
+        <p>
+          「簡體/繁體中文轉換器」是一個 Chrome
+          擴充功能，可以把網頁上的中文顯示為簡體字、繁體字或拼音，也可以互換部分粵語和國語（普通話）詞語。轉換在您的瀏覽器中完成，不會把網頁內容傳送到任何地方。
+        </p>
+        <ol>
+          <li>
+            <b>安裝。</b>在
+            <a href="https://chromewebstore.google.com/detail/olpihmabpjpllgmahlgiakkgaccigpfo"
+              >Chrome 線上應用程式商店</a
+            >開啟本擴充功能，按一下<b>加到 Chrome</b>。
+          </li>
+          <li>
+            <b>轉換網頁。</b>開啟有中文的網頁，按一下工具列上的擴充功能圖示，在第一個清單中選擇
+            <b>Simplified Chinese</b>（簡體）、<b>Traditional Chinese</b>（繁體）或
+            <b>Pinyin</b>（拼音），然後按一下
+            <b>Apply &amp; Reload Page</b>。之後開啟的網頁也會自動轉換。想看原文時，選擇
+            <b>Turn Off</b>，再按一下 <b>Apply &amp; Reload Page</b>。
+          </li>
+          <li>
+            <b>選擇網站。</b>擴充功能預設會轉換所有網站。在
+            <b>White list</b>（白名單）中填寫網址或網址的一部分，每行一個，就只會轉換這些網站。<b
+              >Black list</b
+            >（黑名單）中的網站不會轉換，即使它們也在白名單中。兩個名單都支援正規表示式。
+          </li>
+          <li>
+            <b>方言轉換（測試階段）。</b>在最後一個清單中選擇
+            <b>Mandarin</b>，「唔知」會變成「不知」；選擇 <b>Cantonese</b>，「他的」會變成「佢嘅」。
+          </li>
+        </ol>
+        <p>
+          有些簡體字對應多個繁體字，擴充功能只會選用其中一個，例如「头发」會變成「頭發」，而不是「頭髮」。網頁開啟五秒後才出現的文字，以及圖片、輸入框和內嵌網頁中的文字，不會轉換。
+        </p>
+        <p>
+          不想安裝擴充功能，也可以使用<a href="https://justyy.com/tools/chinese-converter/"
+            >線上轉換工具</a
+          >。
+        </p>
+      </section>
+    </main>
+    <footer>
+      <p>
+        This page uses Google Analytics, which sets cookies. The extension itself does not.
+        <a
+          href="https://github.com/DoctorLai/Simplified-and-Traditional-Chinese/blob/main/PRIVACY.md#tutorial-site"
+          >Privacy policy</a
+        >
+      </p>
+      <!-- AD NOTICE -->
+      <p>
+        This page may also show Google AdSense ads, which use cookies.
+        <a href="https://adssettings.google.com/">Opt out of personalized ads</a>
+      </p>
+      <!-- /AD NOTICE -->
+      <p>
+        <a href="https://github.com/DoctorLai/Simplified-and-Traditional-Chinese/issues"
+          >Report a problem</a
+        >
+      </p>
+    </footer>
+  </body>
+</html>

@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- A [tutorial site](https://doctorlai.github.io/Simplified-and-Traditional-Chinese/)
+  in English, Simplified Chinese, and Traditional Chinese, which CI deploys to
+  GitHub Pages. It uses Google Analytics and Google AdSense, and the privacy policy
+  now covers both. The extension itself still uses neither.
+
 ### Fixed
 
 - Pinyin has one tone mark per syllable, on the right vowel: 好 is Hǎo, not Hǎǒ, and

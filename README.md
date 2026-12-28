@@ -36,8 +36,9 @@
 [![Users](https://img.shields.io/chrome-web-store/users/olpihmabpjpllgmahlgiakkgaccigpfo?label=users)](https://chromewebstore.google.com/detail/olpihmabpjpllgmahlgiakkgaccigpfo)
 [![Rating](https://img.shields.io/chrome-web-store/rating/olpihmabpjpllgmahlgiakkgaccigpfo?label=rating)](https://chromewebstore.google.com/detail/olpihmabpjpllgmahlgiakkgaccigpfo)
 
-<img width="1164" height="882" alt="image" src="https://github.com/user-attachments/assets/b4f75021-1b72-44e6-a8a3-4a438e4b9f8c" />
-<img width="1133" height="394" alt="image" src="https://github.com/user-attachments/assets/1c65b389-88a8-4694-b44b-97ba9203dc33" />
+[Tutorial](https://doctorlai.github.io/Simplified-and-Traditional-Chinese/)
+
+<img width="780" height="706" alt="Popup with the conversion list, the Apply &amp; Reload Page button, the white list, the black list, and the Dialect Conversion list" src="docs/popup.png" />
 
 ## Features
 
@@ -118,6 +119,7 @@ npm install
 | `npm run coverage`     | Run the tests and enforce the coverage threshold.                 |
 | `npm run check`        | Run lint + format check + coverage + build (the CI gate).         |
 | `npm run build`        | Package the extension into `dist/*.zip` for the Chrome Web Store. |
+| `npm run build:site`   | Build the tutorial site into `dist/site/`.                        |
 | `npm run clean`        | Remove the `dist/` and `coverage/` build artifacts.               |
 
 ### Build a publishable package
@@ -130,10 +132,17 @@ npm run build
 The generated `.zip` has `manifest.json` at its root and can be uploaded
 directly to the [Chrome Web Store Developer Dashboard](https://chrome.google.com/webstore/devconsole).
 
+### Tutorial site
+
+CI deploys the [tutorial](https://doctorlai.github.io/Simplified-and-Traditional-Chinese/)
+in [`docs/`](docs) to GitHub Pages from `main`. To turn its ads on or off, or to
+change the AdSense client ID, edit [`docs/site.json`](docs/site.json).
+
 ## Testing
 
 Unit tests run on [Jest](https://jestjs.io/) and cover the pure conversion
-helpers, DOM traversal, the localized metadata, and the content-script bootstrap:
+helpers, DOM traversal, the localized metadata, the content-script bootstrap, and
+the tutorial site:
 
 ```bash
 npm test          # run the suite
@@ -156,8 +165,10 @@ gb2312-big5/            # The unpacked extension (this is what gets zipped & pub
     dialect.js          # Cantonese <-> Mandarin tables
     pinyin.js           # Pinyin lookup table (generated data)
   _locales/             # i18n messages (25 locales)
+docs/                   # Tutorial site and its AdSense settings
 scripts/build.js        # Packages the extension into dist/*.zip
-tests/                  # Jest unit tests (convert, DOM, i18n, content-script)
+scripts/build-site.js   # Builds the tutorial site into dist/site/
+tests/                  # Jest unit tests (convert, DOM, i18n, content-script, site)
 ```
 
 ## Contributing
@@ -170,7 +181,8 @@ before opening a pull request. Notable changes are recorded in the
 ## Privacy
 
 This extension runs locally in your browser and does not collect, transmit, sell,
-or share personal data. See the [Privacy Policy](PRIVACY.md) for details.
+or share personal data. The tutorial site uses Google Analytics and may show
+Google AdSense ads. See the [Privacy Policy](PRIVACY.md) for details.
 
 ## Security
 

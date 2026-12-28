@@ -22,7 +22,9 @@ gb2312-big5/            # The unpacked extension (this is what gets zipped & pub
     dialect.js          # Cantonese <-> Mandarin tables
     pinyin.js           # Pinyin lookup table (generated data)
   _locales/             # i18n messages
+docs/                   # Tutorial site and its AdSense settings
 scripts/build.js        # Packages the extension into dist/*.zip
+scripts/build-site.js   # Builds the tutorial site into dist/site/
 tests/                  # Jest unit tests
 ```
 
@@ -53,6 +55,7 @@ npm install
 | `npm run coverage`     | Run the tests and enforce the coverage threshold.                 |
 | `npm run check`        | Run lint + format check + coverage + build (what CI runs).        |
 | `npm run build`        | Package the extension into `dist/*.zip` for the Chrome Web Store. |
+| `npm run build:site`   | Build the tutorial site into `dist/site/`.                        |
 | `npm run clean`        | Remove the `dist/` and `coverage/` build artifacts.               |
 
 Please make sure `npm run check` passes before opening a pull request.
