@@ -16,6 +16,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Pages are left alone after you choose Turn Off, or before you choose anything. The
+  extension still rewrote their text, which moved the cursor in text editors and
+  removed styles that pages add with scripts.
+- Converting a page no longer changes form data (radio buttons, checkboxes, and
+  search, email, and password boxes), text in rich-text editors, scripts, or styles.
+- A form with a field named `title` no longer stops the rest of the page from being
+  converted.
 - Pinyin has one tone mark per syllable, on the right vowel: 好 is Hǎo, not Hǎǒ, and
   国 is Guó, not Gǘó. Characters with a neutral tone, such as 们 and 吗, no longer
   contain "undefined".

@@ -138,7 +138,8 @@ function translateText(txt, targetEncoding, dialect) {
 }
 
 function translateBody(fobj, targetEncoding, dialect) {
-  if (targetEncoding === 0 && dialect === 0) {
+  // Both are undefined until the user chooses something.
+  if (!targetEncoding && !dialect) {
     return;
   }
   let objs;
@@ -150,16 +151,25 @@ function translateBody(fobj, targetEncoding, dialect) {
   const objlen = objs.length;
   for (let i = 0; i < objlen; i += 1) {
     let obj = objs.item(i);
-    if ('||BR|HR|TEXTAREA|'.indexOf('|' + obj.tagName + '|') > 0) {
+    if (
+      obj.isContentEditable ||
+      '||BR|HR|TEXTAREA|SCRIPT|STYLE|'.indexOf('|' + obj.tagName + '|') > 0
+    ) {
       continue;
     }
-    if (obj.title != '' && obj.title != null) {
+    // If a form has a field named title or alt, these are elements instead of strings.
+    if (obj.title !== '' && typeof obj.title === 'string') {
       obj.title = translateText(obj.title, targetEncoding, dialect);
     }
-    if (obj.alt != '' && obj.alt != null) {
+    if (obj.alt !== '' && typeof obj.alt === 'string') {
       obj.alt = translateText(obj.alt, targetEncoding, dialect);
     }
-    if (obj.tagName == 'INPUT' && obj.value != '' && obj.type != 'text' && obj.type != 'hidden') {
+    // Only button labels are visible text. Other values are form data.
+    if (
+      obj.tagName == 'INPUT' &&
+      obj.value != '' &&
+      ['button', 'submit', 'reset'].includes(obj.type)
+    ) {
       obj.value = translateText(obj.value, targetEncoding, dialect);
     }
     if (obj.nodeType == 3) {
